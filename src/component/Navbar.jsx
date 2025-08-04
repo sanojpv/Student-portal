@@ -1,3 +1,4 @@
+import { GraduationCap } from 'lucide-react'
 import React from 'react'
 
 const Navbar = () => {
@@ -5,7 +6,8 @@ const Navbar = () => {
     <nav>
 
     <div className='flex items-center justify-between bg-black min-h-22'> 
-       <div className='text-xl md:text-3xl font-extrabold text-white ml-4 '>
+       <div className='text-xl md:text-3xl font-extrabold text-white ml-4 flex items-center '>
+        <GraduationCap size={40}/>
         EDU PORTAL
        <span className='rounded-xl py-1 px-3 bg-purple-200/25 text-sm text-gray-400 ml-2 '>pro</span>
        </div>
