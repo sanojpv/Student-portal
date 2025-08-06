@@ -1,4 +1,4 @@
-const students = [
+export const allstudents = [
   {
     id: 1,
     name: "Ananya Raj",

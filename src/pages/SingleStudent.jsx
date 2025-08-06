@@ -1,15 +1,16 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { allstudents } from "../data/StuentsData";
 import { UserRoundCheck, Mail, GraduationCap } from "lucide-react";
+import { formcontext } from "../context/Formcontext";
 
 const SingleStudent = () => {
   const { id } = useParams();
-  console.log(id);
-
+  
   const [studentdata, setStudent] = useState(allstudents);
   const [editstudent, setEditstudent] = useState(null);
-  console.log(studentdata);
+  // console.log(studentdata);
+  const{ update, setUpdate}=useContext(formcontext)
 
   useEffect(() => {
     const data = studentdata.find((stdnt) => stdnt.id == id);
@@ -19,12 +20,15 @@ const SingleStudent = () => {
     const updatedlist = allstudents.map((stu) =>
       stu.id === editstudent.id ? editstudent : stu
     );
-    console.log(updatedlist);
+   console.log(updatedlist);
+   
 
     setStudent(editstudent);
-    setEditstudent(null);
-  };
 
+    setEditstudent(null);
+setUpdate(updatedlist)
+   
+  };
   return (
     <div className="flex justify-center">
       {editstudent ? (
@@ -48,7 +52,7 @@ const SingleStudent = () => {
                   type="text"
                   value={editstudent.name}
                   onChange={(e) =>
-                    setEditstudent({ ...editstudent, name: e.target.value })
+                    setEditstudent({ ...editstudent, name:e.target.value })
                   }
                   className="border-2 border-gray-500 rounded-xl outline-0 px-3 py-2 w-75 md:w-full"
                 />

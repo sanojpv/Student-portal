@@ -1,10 +1,21 @@
-import React, { useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import { allstudents } from '../data/StuentsData'
 import { useNavigate } from 'react-router-dom';
+import { formcontext } from '../context/Formcontext';
 
 const Home = () => {
     const [students,setStudents]=useState(allstudents);
     const navigate=useNavigate()
+    const {update,setUpdate}=useContext(formcontext)
+    useEffect(()=>{
+
+      if(update){
+        setStudents(update)
+      }
+    },[students])
+
+    console.log();
+    
   return (
     <div>
 
@@ -13,7 +24,7 @@ const Home = () => {
         Students portal
       </div>
       <div >
-        <button className='px-2 py-1.5 rounded-md mt-5 bg-green-500 font-bold text-white text-sm cursor-pointer md:mr-20'>➕Add new student</button>
+        <button className='px-2 py-1.5 rounded-md mt-5 bg-green-500 font-bold text-white text-sm cursor-pointer md:mr-20' onClick={()=>navigate('addnewstudent')}>➕Add new student</button>
       </div>
     </div>
     <div>
