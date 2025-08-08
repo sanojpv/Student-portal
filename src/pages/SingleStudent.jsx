@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { allstudents } from "../data/StuentsData";
-import { UserRoundCheck, Mail, GraduationCap } from "lucide-react";
+import { UserRoundCheck, Mail, GraduationCap,X,Save,UserPen,SquarePen } from "lucide-react";
 import { formcontext } from "../context/Formcontext";
 
 const SingleStudent = () => {
@@ -33,7 +33,7 @@ setUpdate(updatedlist)
     <div className="flex justify-center">
       {editstudent ? (
         <div className="border border-white m-2 rounded bg-gray-300 p-4 md:w-5/6">
-          <div className="grid grid-rows-5 place-items-center">
+          <div className="grid grid-rows-1 place-items-center">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -122,15 +122,15 @@ setUpdate(updatedlist)
               <div className="flex">
                 <button
                   type="submit"
-                  className="px-3 py-2 font-medium text-xl bg-blue-500 rounded shadow-2xl w-1/2 m-2 cursor-pointer"
+                  className="px-3 py-2 font-medium text-xl bg-blue-500 rounded shadow-2xl w-1/2 m-2 cursor-pointer flex items-center justify-center"
                  
-                >
+                > <Save size={30} className="text-gray-400 mr-2"/>
                   Save
                 </button>
                 <button
                   type="submit"
-                  className="px-3 py-2 font-medium text-xl bg-gray-500 rounded shadow-2xl w-1/2 m-2 cursor-pointer" 
-                >
+                  className="px-3 py-2 font-medium text-xl bg-gray-500 rounded shadow-2xl w-1/2 m-2 cursor-pointer flex items-center justify-center" 
+                ><X size={30} className="text-gray-400 mr-2"/>
                   cancel
                 </button>
               </div>
@@ -201,10 +201,10 @@ setUpdate(updatedlist)
             </div>
             <div className="flex justify-center">
               <button
-                className="bg-amber-500 text-white rounded shadow-2xl px-2 py-1.5 text-sm font-medium md:text-xl md:px-5 md:py-3 cursor-pointer"
+                className="bg-amber-500 text-white rounded shadow-2xl px-2 py-1.5 text-sm font-medium md:text-xl md:px-5 md:py-3 cursor-pointer flex items-center justify-center"
                 onClick={() => setEditstudent(studentdata)}
               >
-                Edit Student Information
+                <SquarePen  className="mr-2"/>Edit Student Information
               </button>
             </div>
           </div>
